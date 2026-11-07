@@ -1,0 +1,21 @@
+from random import randint
+
+WIDTH, HEIGHT = 640, 400
+malewitsch = ["#334775", "#6484ac", "#f09108", "#f2cf90",
+              "#ea4e4a", "#e8434c", "#906120"]
+
+size(WIDTH, HEIGHT)
+background("#62c777")
+strokewidth(1)
+for _ in range(200):
+    x = randint(50, WIDTH - 50)
+    y = randint(50, HEIGHT - 50)
+    stroke(0, 150)
+    fill(malewitsch[(randint(0, len(malewitsch) -1))], 1)
+    arc(x, y, 5)
+    nostroke()
+    fill(malewitsch[(randint(0, len(malewitsch) -1))], .4)
+    radius = randint(7, 40)
+    arc(x, y, radius)
+
+print("I did it, Babe!")
