@@ -1,0 +1,41 @@
+# Lorenz-Attraktor
+
+WIDTH, HEIGHT = 640, 400
+# lor(HSV, range = 255)
+b = 8.0/3
+r = 40.0
+sigma = 10.0
+dt = 0.01
+t = 0.0
+maxi = 75.0
+x = y = 0.01
+z = 0.0
+
+size(WIDTH, HEIGHT)
+# Hintergrundfarbe (Packpapier)
+color(RGB, range = 255)
+background(230, 226, 204)
+# color(HSV, range = 255, 100, 100)
+stroke(250, 100, 100)
+strokewidth(1)
+
+
+while (t < maxi):
+    # stroke(t, 100, 100)
+    dx = -sigma*(x - y)*dt
+    dy = (x*(r - z) - y)*dt
+    dz = (x*y - b*z)*dt
+    # auf Fenstergröße skalieren
+    xx = (x*8) + 320
+    zz = 470 - (z*5.5)
+    if t == 0.0:
+        oldX = xx
+        oldZ = zz
+    line(oldX, oldZ, xx, zz)
+    oldX = xx
+    oldZ = zz
+    t += dt
+    
+print("I did it, Babe!")
+    
+    
