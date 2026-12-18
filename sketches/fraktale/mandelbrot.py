@@ -1,34 +1,37 @@
-coreimage = ximport("coreimage")
-
-size(300, 300)
-
-canvas = coreimage.canvas(WIDTH, HEIGHT)
-
-def mandelbrot(x, y, depth = 64):
-    z = complex(x, y)
-    o = complex(0, 0)
-    for i in range(depth):
-        if abs(o) <= 2:
-            o = o*o + z
-        else:
-            return(i)
-    return(0)
-
-pixels = []
-w = WIDTH
-h = HEIGHT
 left   = -2.25
 right  = 0.75
 bottom = -1.5
 top    = 1.5
 
-for i in range(w):
-    cr = left + i*(right - left)/w
-    for j in range(h):
-        ci = bottom + j*(top - bottom)/h
-        v = mandelbrot(cr, ci)
-        pixels.append(color(v/10.0, v/20.0, v/10.0))
+maxlimit = 2.0
+maxiter = 20
+x_step = 0.003
+y_step = 0.003
 
-l = canvas.append(pixels, w, h)
-# print(pixels)
-canvas.draw()
+colormode(RGB, range = 255)
+
+def mandelbrot(cr, ci):
+    c = complex(cr, ci)
+    z = complex(0.0, 0.0)
+    for i in range(maxiter):
+        z = z*z + c
+        if abs(z) > maxlimit:
+            return i
+    return maxiter
+
+size(600, 600)
+for x in range(WIDTH):
+    cr = left + x*(right - left)/WIDTH
+    for y in range(HEIGHT):
+        ci = bottom + y*(top - bottom)/HEIGHT
+        it_count = mandelbrot(cr, ci)
+        if it_count == maxiter:
+            fill(0, 0, 0)
+            rect(x, y, 1, 1)
+        else:
+            fill((30*it_count)%256, (4*it_count)%256, (255 - (30*it_count))%256)
+            rect(x, y, 1, 1)
+        x += x_step
+    y += y_step
+
+print("I did it, Babe!")
